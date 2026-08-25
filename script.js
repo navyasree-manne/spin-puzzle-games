@@ -19,10 +19,10 @@ const timerElement = document.getElementById("timer");
 // SOUNDS
 // =========================
 
-const spinSound = new Audio("sounds/spin.mp3");
-const correctSound = new Audio("sounds/correct.mp3");
-const wrongSound = new Audio("sounds/wrong.mp3");
-const timeUpSound = new Audio("sounds/timeup.mp3");
+const spinSound = new Audio("spin.mp3");
+const correctSound = new Audio("correct.mp3");
+const wrongSound = new Audio("wrong.mp3");
+const timeUpSound = new Audio("timeup.mp3");
 
 spinSound.volume = 0.5;
 correctSound.volume = 0.7;
@@ -292,7 +292,6 @@ function handleCategory(category) {
     else if (category === "TRY AGAIN") {
 
         tryAgain();
-
     }
 }
 
@@ -446,6 +445,7 @@ function doubleRound() {
 function tryAgain() {
 
     clearInterval(timerInterval);
+
 
     questionElement.textContent =
         "🔄 TRY AGAIN!";
@@ -674,6 +674,7 @@ function timeUp() {
 
         resultElement.className =
             "result wrong-result";
+
 
         restartButton.style.display =
             "inline-block";
