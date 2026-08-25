@@ -1,0 +1,784 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+/* =========================
+   GAME CONTAINER
+========================= */
+
+.game-container {
+    width: 100%;
+    max-width: 650px;
+
+    background: white;
+
+    border-radius: 25px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    box-shadow:
+        0 20px 50px
+        rgba(0, 0, 0, 0.25);
+
+    transition: 0.3s ease;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+h1 {
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   SCORE BOARD
+========================= */
+
+.score-board {
+    display: inline-block;
+
+    background: #f1f3ff;
+
+    padding: 10px 20px;
+
+    border-radius: 20px;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+.divider {
+    margin: 0 10px;
+    color: #999;
+}
+
+/* =========================
+   LEVEL
+========================= */
+
+#level {
+    color: #667eea;
+    font-weight: bold;
+
+    display: inline-block;
+
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease;
+}
+
+.level-up {
+    animation: levelUp 0.6s ease;
+}
+
+@keyframes levelUp {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.5);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* =========================
+   TIMER
+========================= */
+
+.timer {
+    display: inline-block;
+
+    margin-top: 10px;
+
+    padding: 8px 18px;
+
+    border-radius: 20px;
+
+    background: #fff3cd;
+
+    color: #856404;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.timer.warning {
+    background: #f8d7da;
+
+    color: #721c24;
+
+    animation:
+        timerPulse 0.8s infinite;
+}
+
+@keyframes timerPulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* =========================
+   WHEEL SECTION
+========================= */
+
+.wheel-section {
+    position: relative;
+
+    width: 320px;
+    height: 320px;
+
+    margin: 25px auto 0;
+}
+
+/* =========================
+   WHEEL
+========================= */
+
+.wheel {
+    width: 320px;
+    height: 320px;
+
+    border-radius: 50%;
+
+    position: relative;
+
+    border: 8px solid white;
+
+    background: conic-gradient(
+        #ff6b6b 0deg 60deg,
+        #ffd93d 60deg 120deg,
+        #6bcb77 120deg 180deg,
+        #4d96ff 180deg 240deg,
+        #9b5de5 240deg 300deg,
+        #ff922b 300deg 360deg
+    );
+
+    box-shadow:
+        0 10px 25px
+        rgba(0, 0, 0, 0.25);
+
+    transition:
+        transform 4s
+        cubic-bezier(
+            0.17,
+            0.67,
+            0.12,
+            0.99
+        );
+
+    filter:
+        drop-shadow(
+            0 0 12px
+            rgba(255, 215, 0, 0.5)
+        );
+}
+
+.wheel:hover {
+    filter:
+        drop-shadow(
+            0 0 22px
+            rgba(255, 215, 0, 0.8)
+        );
+}
+
+/* =========================
+   POINTER
+========================= */
+
+.pointer {
+    position: absolute;
+
+    top: -18px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 10;
+
+    font-size: 35px;
+
+    color: #222;
+}
+
+/* =========================
+   WHEEL TEXT
+========================= */
+
+.wheel-text {
+    position: absolute;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    color: white;
+
+    text-shadow:
+        1px 1px 3px black;
+}
+
+.text1 {
+    top: 45px;
+    left: 120px;
+}
+
+.text2 {
+    top: 95px;
+    right: 35px;
+}
+
+.text3 {
+    bottom: 70px;
+    right: 35px;
+}
+
+.text4 {
+    bottom: 35px;
+    left: 105px;
+}
+
+.text5 {
+    bottom: 70px;
+    left: 35px;
+}
+
+.text6 {
+    top: 95px;
+    left: 35px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    border: none;
+
+    padding: 14px 30px;
+
+    border-radius: 30px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.3s ease;
+}
+
+button:hover {
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+    transform:
+        scale(0.96);
+}
+
+/* =========================
+   SPIN BUTTON
+========================= */
+
+#spinButton {
+    margin-top: 25px;
+
+    background: #667eea;
+
+    color: white;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    padding: 14px 30px;
+
+    border-radius: 12px;
+}
+
+#spinButton:hover {
+    transform:
+        scale(1.05);
+
+    background: #5568d8;
+
+    box-shadow:
+        0 10px 25px
+        rgba(102, 126, 234, 0.4);
+}
+
+#spinButton:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+    box-shadow: none;
+}
+
+/* =========================
+   SOUND BUTTON
+========================= */
+
+#soundButton {
+    margin-top: 25px;
+
+    margin-left: 8px;
+
+    background: #343a40;
+
+    color: white;
+
+    padding: 14px 22px;
+
+    border-radius: 12px;
+}
+
+#soundButton:hover {
+    background: #212529;
+
+    transform:
+        scale(1.05);
+}
+
+/* =========================
+   PUZZLE BOX
+========================= */
+
+.puzzle-box {
+    margin-top: 30px;
+
+    padding: 25px;
+
+    background: #f7f7ff;
+
+    border-radius: 20px;
+}
+
+.puzzle-box h2 {
+    margin-bottom: 15px;
+
+    color: #444;
+}
+
+/* =========================
+   QUESTION
+========================= */
+
+#question {
+    font-size: 20px;
+
+    font-weight: bold;
+
+    margin-bottom: 20px;
+
+    color: #333;
+}
+
+/* =========================
+   OPTIONS
+========================= */
+
+#options {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 12px;
+}
+
+/* =========================
+   OPTION
+========================= */
+
+.option {
+    background: white;
+
+    border: 2px solid #667eea;
+
+    color: #444;
+
+    padding: 12px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    transition:
+        transform 0.2s ease,
+        background 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.2s ease;
+}
+
+.option:hover {
+    background: #667eea;
+
+    color: white;
+
+    transform:
+        translateY(-2px);
+}
+
+.option:disabled {
+    cursor: not-allowed;
+
+    opacity: 0.9;
+}
+
+/* =========================
+   CORRECT OPTION
+========================= */
+
+.option.correct {
+    background: #4caf50;
+
+    color: white;
+
+    border-color: #4caf50;
+
+    animation:
+        correctPulse 0.5s ease;
+}
+
+/* =========================
+   WRONG OPTION
+========================= */
+
+.option.wrong {
+    background: #f44336;
+
+    color: white;
+
+    border-color: #f44336;
+
+    animation:
+        wrongShake 0.4s ease;
+}
+
+/* =========================
+   CORRECT ANIMATION
+========================= */
+
+@keyframes correctPulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* =========================
+   WRONG ANIMATION
+========================= */
+
+@keyframes wrongShake {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* =========================
+   RESULT
+========================= */
+
+.result {
+    min-height: 30px;
+
+    margin-top: 20px;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.correct-result {
+    color: #4caf50;
+
+    animation:
+        resultPop 0.4s ease;
+}
+
+.wrong-result {
+    color: #f44336;
+
+    animation:
+        resultPop 0.4s ease;
+}
+
+@keyframes resultPop {
+
+    0% {
+        transform: scale(0.8);
+
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+
+        opacity: 1;
+    }
+}
+
+/* =========================
+   PLAY AGAIN
+========================= */
+
+#restartButton {
+    display: none;
+
+    margin-top: 15px;
+
+    background: #ff6b6b;
+
+    color: white;
+
+    padding: 13px 25px;
+}
+
+#restartButton:hover {
+    background: #ee5253;
+
+    transform:
+        scale(1.05);
+}
+
+/* =========================
+   GAME OVER
+========================= */
+
+.game-over {
+    animation:
+        gameOverShake 0.5s ease;
+}
+
+@keyframes gameOverShake {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-8px);
+    }
+
+    50% {
+        transform: translateX(8px);
+    }
+
+    75% {
+        transform: translateX(-8px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .game-container {
+        padding: 20px;
+
+        border-radius: 20px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .score-board {
+        font-size: 16px;
+
+        padding: 8px 12px;
+
+        line-height: 1.8;
+    }
+
+    .divider {
+        margin: 0 5px;
+    }
+
+    .wheel-section,
+    .wheel {
+        width: 260px;
+
+        height: 260px;
+    }
+
+    .wheel-text {
+        font-size: 12px;
+    }
+
+    .text1 {
+        top: 38px;
+        left: 98px;
+    }
+
+    .text2 {
+        top: 78px;
+        right: 28px;
+    }
+
+    .text3 {
+        bottom: 58px;
+        right: 28px;
+    }
+
+    .text4 {
+        bottom: 28px;
+        left: 85px;
+    }
+
+    .text5 {
+        bottom: 58px;
+        left: 28px;
+    }
+
+    .text6 {
+        top: 78px;
+        left: 28px;
+    }
+
+    #options {
+        grid-template-columns:
+            1fr;
+    }
+
+    .puzzle-box {
+        padding: 18px;
+    }
+
+    #question {
+        font-size: 17px;
+    }
+
+    .option {
+        font-size: 15px;
+
+        padding: 11px;
+    }
+
+    #spinButton {
+        font-size: 18px;
+
+        padding: 12px 20px;
+    }
+
+    #soundButton {
+        font-size: 16px;
+
+        padding: 12px 18px;
+
+        margin-left: 4px;
+    }
+
+    .timer {
+        font-size: 16px;
+    }
+
+}

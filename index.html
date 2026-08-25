@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Spin & Puzzle Game</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="game-container">
+
+
+        <!-- TITLE -->
+
+        <h1>
+            🎮 Spin & Puzzle
+        </h1>
+
+
+        <p class="subtitle">
+            Spin the wheel and solve the challenge!
+        </p>
+
+
+        <!-- SCORE BOARD -->
+
+        <div class="score-board">
+
+            ⭐ Score:
+            <span id="score">0</span>
+
+            <span class="divider">|</span>
+
+            🏆 High Score:
+            <span id="highScore">0</span>
+
+            <span class="divider">|</span>
+
+            ❤️ Lives:
+            <span id="lives">3</span>
+
+            <span class="divider">|</span>
+
+            🎯 Level:
+            <span id="level">1</span>
+
+        </div>
+
+
+        <!-- TIMER -->
+
+        <div class="timer">
+
+            ⏱️ Time:
+            <span id="timer">15</span>s
+
+        </div>
+
+
+        <!-- WHEEL -->
+
+        <div class="wheel-section">
+
+            <div class="pointer">
+                ▼
+            </div>
+
+
+            <div
+                class="wheel"
+                id="wheel"
+            >
+
+                <div class="wheel-text text1">
+                    PUZZLE
+                </div>
+
+                <div class="wheel-text text2">
+                    QUIZ
+                </div>
+
+                <div class="wheel-text text3">
+                    BONUS
+                </div>
+
+                <div class="wheel-text text4">
+                    CHALLENGE
+                </div>
+
+                <div class="wheel-text text5">
+                    DOUBLE
+                </div>
+
+                <div class="wheel-text text6">
+                    TRY AGAIN
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SPIN BUTTON -->
+
+        <button id="spinButton">
+            🎡 SPIN NOW
+        </button>
+
+
+        <!-- SOUND BUTTON -->
+
+        <button id="soundButton">
+            🔊 Sound ON
+        </button>
+
+
+        <!-- PUZZLE -->
+
+        <div
+            class="puzzle-box"
+            id="puzzleBox"
+        >
+
+            <h2>
+                🧩 Your Puzzle
+            </h2>
+
+
+            <p id="question">
+                Spin the wheel to get a puzzle!
+            </p>
+
+
+            <div id="options"></div>
+
+        </div>
+
+
+        <!-- RESULT -->
+
+        <div
+            class="result"
+            id="result"
+        ></div>
+
+
+        <!-- RESTART -->
+
+        <button id="restartButton">
+            🔄 PLAY AGAIN
+        </button>
+
+
+    </div>
+
+
+    <!-- CONFETTI -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"
+    ></script>
+
+
+    <!-- GAME JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
